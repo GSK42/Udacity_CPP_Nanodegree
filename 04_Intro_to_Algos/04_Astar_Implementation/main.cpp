@@ -10,6 +10,7 @@ struct Node
 {
     int id;
     int row,col;
+    // parentId is the node you came from on the best path found so far. -1 means "none yet."
     int parentId = -1;
 
     /*
@@ -23,6 +24,7 @@ struct Node
     int h = 0; // heuristic-to-goal
     int f = 0; // g + h
 
+    // neighbors holds the ids of adjacent cells, the same idea as your adjacency list.
     std::vector<int> neighbors; // neighbor IDs
 
 };
@@ -39,6 +41,7 @@ struct CompareF
 /*  Manhattan distance This is Manhattan distance: how many rows plus columns separate two cells. 
     It fits a grid where you move up, down, left or right at cost 1. It never overestimates the true cost (admissible), 
     and that is what guarantees A* finds the shortest path. */
+//  A* is an informed search, which means it's told where the goal is before it starts. That's what the heuristic uses.
 int heuristic (const Node& a, const Node& b)
 {
     return std::abs(a.row - b.row) + std::abs(a.col - b.col);
@@ -98,7 +101,7 @@ int main()
         //   1) Pop the node with the smallest f (call it 'current').
         Node current = openSet.top();
         openSet.pop();
-        //   2) Check igf goal is reached, If current.id == goalId:
+        //   2) Check if goal is reached, If current.id == goalId:
         if (current.id == goalId)
         {
             //        - Print "Goal reached!" and break.
@@ -113,7 +116,7 @@ int main()
         }    
         //   4) Mark current as closed.
         closed[current.id] = true;
-        //   5) Explore nieghbors, For each neighborId of current:
+        //   5) Explore neighbors, For each neighborId of current:
         for (int neighborID : current.neighbors)
         {
             // Skip if neighbor is closed
@@ -156,7 +159,7 @@ int main()
                 std::cout << "->";
             }
         }
-        std::cout << "\n TOtal const : " << nodes[goalId].g << "\n";
+        std::cout << "\n Total cost : " << nodes[goalId].g << "\n";
     }
     else
     {

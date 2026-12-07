@@ -20,7 +20,7 @@ struct City{
 };
 
 // Sample cities
-// "Cities" is a resizable array whose elements are City objects
+// "cities" is a resizable array whose elements are City objects
 std::vector<City> cities =
 {
     // The initializer list
@@ -33,10 +33,9 @@ std::vector<City> cities =
 };
 
 // Custom comparator for min-heap by city distance
-class CompareByDistance
+struct CompareByDistance
 {
-    public:
-    // A functor whose operator() takes two arguments and returns bool is the standard shape of a comparator: "does a come before b?
+        // A functor whose operator() takes two arguments and returns bool is the standard shape of a comparator: "does a come before b?
         bool operator()(int a, int b) const
         {
             // The > operator. std::priority_queue is a max-heap by default, so people write a > comparator to flip it into a min-heap
@@ -86,6 +85,9 @@ int main()
         // looks up that city in cities and prints it
         std::cout << cities[id].name << " (distance = " << cities[id].distance << ")\n";
         // pop() removes it, so the next-best item rises to the top.
+        
+        // The repair work is done by std::push_heap and std::pop_heap (from <algorithm>), 
+        // and your comparator is what they call to decide who outranks whom.
         cityQueue.pop();
 
         // With your CompareByDistance, comp(a, b) is distance[a] > distance[b]. 
