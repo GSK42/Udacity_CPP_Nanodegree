@@ -56,5 +56,6 @@
   "C_Cpp_Runner.useLeakSanitizer": false,
   "C_Cpp_Runner.showCompilationTime": false,
   "C_Cpp_Runner.useLinkTimeOptimization": false,
-  "C_Cpp_Runner.msvcSecureNoWarnings": false
+  "C_Cpp_Runner.msvcSecureNoWarnings": false,
+  "cmake.sourceDirectory": "D:/CPP/Udacity_CPP/Udacity_CPP_Nanodegree/04_Intro_to_Algos/04_Astar_Implementation/cmake_example"
 }

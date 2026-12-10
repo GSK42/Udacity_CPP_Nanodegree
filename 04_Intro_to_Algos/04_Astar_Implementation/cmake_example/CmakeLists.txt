@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.11.3)
+set(CMAKE_CXX_STANDARD 17)
+project(cpp_project)
+add_executable(cpp_exe src/vect_add_one.cpp src/increment_and_sum.cpp)
+# cd .. , Remove-Item -Recurse -Force .\build, mkdir build ; To remove build folder
+# mingw32-make ; to build
